@@ -1,8 +1,8 @@
 class OfLang < Formula
   desc "Command-line tool for the OpenFjord modeling language"
   homepage "https://github.com/openfjord/of-lang"
-  url "https://github.com/openfjord/of-lang/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "6d4240d8d8272dacec2adae558dd6565486b58c72181341587e0b8ec91da7554"
+  url "https://github.com/openfjord/of-lang/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "072a8675d9e4f28edadbb1d9e4050d7c0c696652e6ec31dc38f75374c86a61ee"
   license "Apache-2.0"
   head "https://github.com/openfjord/of-lang.git", branch: "main"
 
@@ -19,7 +19,7 @@ class OfLang < Formula
     (testpath/"demo/package.yaml").write <<~YAML
       package: demo
       version: 0.1.0
-      owner: demo
+      authors: [demo]
       rdfNamespace: https://example.com/demo#
     YAML
     (testpath/"demo/defs/dish.of.yaml").write <<~YAML
