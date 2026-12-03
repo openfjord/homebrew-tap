@@ -15,7 +15,7 @@ class OfLang < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/of-lang version")
+    assert_match version.to_s, shell_output("#{bin}/of-lang --version")
     (testpath/"demo/package.yaml").write <<~YAML
       package: demo
       version: 0.1.0
