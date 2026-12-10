@@ -10,6 +10,17 @@ brew install openfjord/tap/<tool>
 
 Homebrew adds this tap the first time you install from it.
 
+## Upgrade a tool
+
+Update the tap first, so that Homebrew sees the new release:
+
+```bash
+brew update && brew upgrade openfjord/tap/<tool>
+```
+
+`brew info openfjord/tap/<tool>` shows the release that your copy of the tap
+offers. If it is older than the newest release, run `brew update`.
+
 ## Tools
 
 | Tool | What it does | Install |

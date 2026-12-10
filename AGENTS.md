@@ -26,6 +26,8 @@ There is no CI, so a push to `main` reaches users at once.
    runs the tool on a small package, so a change to the language can break
    it. Run the same commands with a build of the new version.
 4. Commit as `Update <tool>: release X.Y.Z`, and push.
+5. Users get the release after `brew update`, which fetches the tap. Until
+   then, `brew info` and `brew upgrade` still offer the version before it.
 
 ## Adding a tool
 
