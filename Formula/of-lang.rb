@@ -1,8 +1,8 @@
 class OfLang < Formula
   desc "Command-line tool for the OpenFjord modeling language"
   homepage "https://github.com/openfjord/of-lang"
-  url "https://github.com/openfjord/of-lang/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "cacd18e318e416e9e354e31012c41fede8b92436d6f89e5469bc714b3248c1b8"
+  url "https://github.com/openfjord/of-lang/archive/refs/tags/v0.4.2.tar.gz"
+  sha256 "b0857a3acbaec41fa30abf34c0153a40706ac31cc6e1164ceb0453657e36e1af"
   license "Apache-2.0"
   head "https://github.com/openfjord/of-lang.git", branch: "main"
 
