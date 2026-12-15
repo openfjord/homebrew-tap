@@ -22,6 +22,10 @@ There is no CI, so a push to `main` reaches users at once.
    curl -sL <url> | shasum -a 256
    ```
 
+   For `of-lang`, the source does not hold the web app of `of-lang ui`: the
+   formula downloads it as the resource `webapp`. Set its `url` and `sha256`
+   to the release of openfjord/of-lang-ui that the tag's
+   `cli/internal/controller/internal/webapp/ui-version.txt` names.
 3. Make sure the `test do` block still passes against the new version. It
    runs the tool on a small package, so a change to the language can break
    it. Run the same commands with a build of the new version.
