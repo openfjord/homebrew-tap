@@ -1,8 +1,8 @@
 class OfLang < Formula
   desc "Command-line tool for the OpenFjord modeling language"
   homepage "https://github.com/openfjord/of-lang"
-  url "https://github.com/openfjord/of-lang/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "e0781a50814c16f70d939718e7ae266584300d77c991028af45571e9d3bbd22d"
+  url "https://github.com/openfjord/of-lang/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "a166ad30d85c5e57fb532ddb04999a0154e1532ee3d27be7e8322f9546d3b304"
   license "Apache-2.0"
   head "https://github.com/openfjord/of-lang.git", branch: "main"
 
@@ -25,7 +25,7 @@ class OfLang < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/of-lang --version")
-    (testpath/"demo/package.yaml").write <<~YAML
+    (testpath/"demo/package.of.yaml").write <<~YAML
       package: demo
       version: 0.1.0
       authors: [demo]
@@ -33,9 +33,20 @@ class OfLang < Formula
     YAML
     (testpath/"demo/README.md").write "# Demo\n\nThe dishes of a menu.\n"
     (testpath/"demo/defs/dish.of.yaml").write <<~YAML
+      Menu:
+        is: Kind
+        definition: The list of dishes that a restaurant serves.
+
       Dish:
         is: Kind
-        definition: A dish on the menu.
+        definition: A meal that a restaurant serves, as its menu lists it.
+
+      onMenu:
+        is: Link
+        from: Dish
+        to: Menu
+        reads: "Dish {from} is on Menu {to}"
+        definition: The menu that lists the dish.
     YAML
     assert_equal "ok\n", shell_output("#{bin}/of-lang check #{testpath}/demo")
   end
